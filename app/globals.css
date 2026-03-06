@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --bg: #0f0f0f;
+  --bg2: #1a1a1a;
+  --bg3: #242424;
+  --border: #2a2a2a;
+  --border2: #333;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --text: #f0f0f0;
+  --text2: #a0a0a0;
+  --text3: #666;
+  --green: #22c55e;
+  --red: #ef4444;
+  --gold: #f59e0b;
+}
+
+body { background: var(--bg); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up { animation: fadeUp 0.35s ease both; }
+.animate-fade-in { animation: fadeIn 0.3s ease both; }
+.animate-slide-down { animation: slideDown 0.25s ease both; }
+
+/* Dark form overrides for settings bar */
+.dark-select, .dark-input {
+  background: var(--bg3) !important;
+  border: 1px solid var(--border2) !important;
+  color: var(--text) !important;
+  border-radius: 6px !important;
+  padding: 5px 8px !important;
+  font-size: 13px !important;
+  outline: none !important;
+  transition: border-color 0.15s !important;
+}
+.dark-select:focus, .dark-input:focus {
+  border-color: var(--accent) !important;
+}
+.dark-select option { background: #1a1a1a; }
+
+/* Invoice document stays white for printing */
+#invoice {
+  background: #fff;
+  color: #111;
+}
+
+/* Print-only visibility */
+.print-only { display: none; }
+
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+
+  #invoice {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .max-w-4xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
